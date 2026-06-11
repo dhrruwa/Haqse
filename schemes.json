@@ -1,0 +1,422 @@
+[
+  {
+    "id": "pm_kisan",
+    "name": "PM-KISAN",
+    "name_hi": "पीएम किसान सम्मान निधि",
+    "benefit": "₹6,000/year",
+    "benefit_amount": 6000,
+    "description": "Direct income support of ₹6,000 per year (in 3 instalments) for small and marginal farmers.",
+    "description_hi": "छोटे और सीमांत किसानों के लिए हर साल ₹6,000 की सीधी आय सहायता (3 किस्तों में)।",
+    "eligibility": {
+      "occupation": ["farmer"],
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Land ownership records", "Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "ज़मीन के कागज़ात", "बैंक खाता पासबुक"],
+    "apply_at": "Nearest Common Service Centre (CSC) or village Patwari",
+    "apply_at_hi": "नज़दीकी कॉमन सर्विस सेंटर (CSC) या गाँव के पटवारी के पास",
+    "apply_url": "pmkisan.gov.in"
+  },
+  {
+    "id": "ujjwala",
+    "name": "PM Ujjwala Yojana",
+    "name_hi": "पीएम उज्ज्वला योजना",
+    "benefit": "Free LPG connection (~₹3,200 value)",
+    "benefit_amount": 3200,
+    "description": "Free LPG gas connection with first refill and stove for women from low-income households.",
+    "description_hi": "गरीब परिवारों की महिलाओं के लिए मुफ़्त गैस कनेक्शन, पहला सिलेंडर और चूल्हा।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": true
+    },
+    "documents": ["Aadhaar card", "Ration card", "Bank account passbook", "Address proof"],
+    "documents_hi": ["आधार कार्ड", "राशन कार्ड", "बैंक पासबुक", "पता प्रमाण"],
+    "apply_at": "Nearest LPG distributor (Indane / Bharat Gas / HP Gas)",
+    "apply_at_hi": "नज़दीकी गैस एजेंसी (इंडेन / भारत गैस / एचपी गैस)",
+    "apply_url": "pmuy.gov.in"
+  },
+  {
+    "id": "pm_awas_gramin",
+    "name": "PM Awas Yojana (Gramin)",
+    "name_hi": "पीएम आवास योजना (ग्रामीण)",
+    "benefit": "₹1,20,000 for house construction",
+    "benefit_amount": 120000,
+    "description": "Financial assistance to build a pucca house for homeless and rural poor families.",
+    "description_hi": "बेघर और ग्रामीण गरीब परिवारों को पक्का घर बनाने के लिए आर्थिक मदद।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Bank account passbook", "Job card (MGNREGA)", "SECC verification"],
+    "documents_hi": ["आधार कार्ड", "बैंक पासबुक", "जॉब कार्ड (मनरेगा)", "SECC सत्यापन"],
+    "apply_at": "Gram Panchayat office or Block Development Office",
+    "apply_at_hi": "ग्राम पंचायत कार्यालय या ब्लॉक विकास कार्यालय",
+    "apply_url": "pmayg.nic.in"
+  },
+  {
+    "id": "pmmvy",
+    "name": "Pradhan Mantri Matru Vandana Yojana",
+    "name_hi": "प्रधानमंत्री मातृ वंदना योजना",
+    "benefit": "₹5,000 for first child",
+    "benefit_amount": 5000,
+    "description": "Cash benefit for pregnant and lactating mothers for their first living child.",
+    "description_hi": "गर्भवती और स्तनपान कराने वाली माताओं को पहले बच्चे पर ₹5,000 की नकद मदद।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 19,
+      "max_age": 45,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Bank account passbook", "MCP card (mother-child protection)", "Husband's Aadhaar"],
+    "documents_hi": ["आधार कार्ड", "बैंक पासबुक", "MCP कार्ड (मातृ-शिशु)", "पति का आधार"],
+    "apply_at": "Nearest Anganwadi Centre or ASHA worker",
+    "apply_at_hi": "नज़दीकी आंगनवाड़ी केंद्र या आशा कार्यकर्ता",
+    "apply_url": "pmmvy.wcd.gov.in"
+  },
+  {
+    "id": "ayushman_bharat",
+    "name": "Ayushman Bharat (PM-JAY)",
+    "name_hi": "आयुष्मान भारत (पीएम-जय)",
+    "benefit": "₹5,00,000/year health cover",
+    "benefit_amount": 500000,
+    "description": "Free health insurance cover of ₹5 lakh per family per year for hospital treatment.",
+    "description_hi": "हर परिवार को साल में ₹5 लाख तक मुफ़्त अस्पताल इलाज का बीमा।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 0,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Ration card", "Mobile number"],
+    "documents_hi": ["आधार कार्ड", "राशन कार्ड", "मोबाइल नंबर"],
+    "apply_at": "Any empanelled hospital or Common Service Centre (CSC)",
+    "apply_at_hi": "किसी भी सूचीबद्ध अस्पताल या कॉमन सर्विस सेंटर (CSC) में",
+    "apply_url": "pmjay.gov.in"
+  },
+  {
+    "id": "pm_sym",
+    "name": "PM Shram Yogi Maandhan",
+    "name_hi": "पीएम श्रम योगी मानधन",
+    "benefit": "₹3,000/month pension after 60",
+    "benefit_amount": 36000,
+    "description": "Guaranteed monthly pension of ₹3,000 after age 60 for unorganised sector workers.",
+    "description_hi": "असंगठित क्षेत्र के मज़दूरों को 60 साल बाद ₹3,000 महीना पेंशन।",
+    "eligibility": {
+      "occupation": ["daily wage worker", "farmer", "small business", "other"],
+      "min_age": 18,
+      "max_age": 40,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Savings/Jan Dhan bank account", "Mobile number"],
+    "documents_hi": ["आधार कार्ड", "बचत/जन धन बैंक खाता", "मोबाइल नंबर"],
+    "apply_at": "Nearest Common Service Centre (CSC)",
+    "apply_at_hi": "नज़दीकी कॉमन सर्विस सेंटर (CSC)",
+    "apply_url": "maandhan.in"
+  },
+  {
+    "id": "jan_dhan",
+    "name": "PM Jan Dhan Yojana",
+    "name_hi": "पीएम जन धन योजना",
+    "benefit": "Zero-balance bank account + ₹2,000 overdraft + ₹2 lakh accident cover",
+    "benefit_amount": 2000,
+    "description": "Free zero-balance bank account with RuPay card, overdraft facility and accident insurance.",
+    "description_hi": "मुफ़्त ज़ीरो-बैलेंस बैंक खाता, रुपे कार्ड, ओवरड्राफ्ट और दुर्घटना बीमा।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 10,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "One passport-size photo"],
+    "documents_hi": ["आधार कार्ड", "एक पासपोर्ट साइज़ फोटो"],
+    "apply_at": "Any bank branch or Bank Mitra (Business Correspondent)",
+    "apply_at_hi": "किसी भी बैंक शाखा या बैंक मित्र के पास",
+    "apply_url": "pmjdy.gov.in"
+  },
+  {
+    "id": "nsap_old_age",
+    "name": "Old Age Pension (NSAP / IGNOAPS)",
+    "name_hi": "वृद्धावस्था पेंशन (NSAP)",
+    "benefit": "₹200–₹500/month pension",
+    "benefit_amount": 6000,
+    "description": "Monthly old-age pension for citizens aged 60 and above from below-poverty-line families.",
+    "description_hi": "60 साल से ऊपर के गरीब नागरिकों को हर महीने वृद्धावस्था पेंशन।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 60,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": true
+    },
+    "documents": ["Aadhaar card", "Age proof", "BPL ration card", "Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "आयु प्रमाण", "बीपीएल राशन कार्ड", "बैंक पासबुक"],
+    "apply_at": "Gram Panchayat / Municipal office or District Social Welfare Office",
+    "apply_at_hi": "ग्राम पंचायत / नगरपालिका या जिला समाज कल्याण कार्यालय",
+    "apply_url": "nsap.nic.in"
+  },
+  {
+    "id": "widow_pension",
+    "name": "Widow Pension Scheme (IGNWPS)",
+    "name_hi": "विधवा पेंशन योजना",
+    "benefit": "₹300–₹500/month pension",
+    "benefit_amount": 6000,
+    "description": "Monthly pension for widows aged 18–79 from below-poverty-line families.",
+    "description_hi": "18–79 साल की गरीब विधवा महिलाओं को हर महीने पेंशन।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": 79,
+      "states": "all",
+      "requires_ration_card": true
+    },
+    "documents": ["Aadhaar card", "Husband's death certificate", "BPL ration card", "Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "पति का मृत्यु प्रमाण पत्र", "बीपीएल राशन कार्ड", "बैंक पासबुक"],
+    "apply_at": "District Social Welfare Office or Gram Panchayat",
+    "apply_at_hi": "जिला समाज कल्याण कार्यालय या ग्राम पंचायत",
+    "apply_url": "nsap.nic.in"
+  },
+  {
+    "id": "pm_svanidhi",
+    "name": "PM SVANidhi (Street Vendors)",
+    "name_hi": "पीएम स्वनिधि (रेहड़ी-पटरी)",
+    "benefit": "₹10,000–₹50,000 working capital loan",
+    "benefit_amount": 10000,
+    "description": "Collateral-free working capital loan for street vendors, starting at ₹10,000.",
+    "description_hi": "रेहड़ी-पटरी वालों के लिए बिना गारंटी का ₹10,000 से शुरू होने वाला लोन।",
+    "eligibility": {
+      "occupation": ["small business", "daily wage worker", "other"],
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Vendor certificate / ID", "Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "वेंडर प्रमाण पत्र / आईडी", "बैंक पासबुक"],
+    "apply_at": "Urban Local Body, bank, or CSC",
+    "apply_at_hi": "नगर निकाय, बैंक या CSC में",
+    "apply_url": "pmsvanidhi.mohua.gov.in"
+  },
+  {
+    "id": "mudra_loan",
+    "name": "PM MUDRA Loan",
+    "name_hi": "पीएम मुद्रा लोन",
+    "benefit": "Up to ₹10,00,000 business loan",
+    "benefit_amount": 50000,
+    "description": "Collateral-free loans up to ₹10 lakh for small and micro businesses (Shishu/Kishore/Tarun).",
+    "description_hi": "छोटे और सूक्ष्म व्यवसायों के लिए ₹10 लाख तक का बिना गारंटी लोन।",
+    "eligibility": {
+      "occupation": ["small business", "other"],
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Business proof / plan", "Bank account passbook", "Quotations of machinery"],
+    "documents_hi": ["आधार कार्ड", "व्यवसाय प्रमाण / योजना", "बैंक पासबुक", "मशीनरी के कोटेशन"],
+    "apply_at": "Any bank, NBFC or Microfinance Institution",
+    "apply_at_hi": "किसी भी बैंक, NBFC या माइक्रोफाइनेंस संस्था में",
+    "apply_url": "mudra.org.in"
+  },
+  {
+    "id": "sukanya",
+    "name": "Sukanya Samriddhi Yojana",
+    "name_hi": "सुकन्या समृद्धि योजना",
+    "benefit": "8.2% interest savings for girl child",
+    "benefit_amount": 0,
+    "description": "High-interest savings account for a girl child below 10 years, with tax benefits.",
+    "description_hi": "10 साल से कम उम्र की बेटी के लिए ऊँचे ब्याज वाला बचत खाता, टैक्स छूट भी।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Girl child's birth certificate", "Parent's Aadhaar/ID", "Address proof"],
+    "documents_hi": ["बेटी का जन्म प्रमाण पत्र", "माता-पिता का आधार/आईडी", "पता प्रमाण"],
+    "apply_at": "Any post office or authorised bank branch",
+    "apply_at_hi": "किसी भी डाकघर या अधिकृत बैंक शाखा में",
+    "apply_url": "nsiindia.gov.in"
+  },
+  {
+    "id": "pmgkay_ration",
+    "name": "Free Ration (PMGKAY)",
+    "name_hi": "मुफ़्त राशन (PMGKAY)",
+    "benefit": "5 kg free foodgrain/person/month",
+    "benefit_amount": 9000,
+    "description": "Free 5 kg of wheat or rice per person per month to ration card holders.",
+    "description_hi": "राशन कार्ड धारकों को हर महीने प्रति व्यक्ति 5 किलो मुफ़्त अनाज।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 0,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": true
+    },
+    "documents": ["Ration card", "Aadhaar card linked to ration card"],
+    "documents_hi": ["राशन कार्ड", "राशन कार्ड से जुड़ा आधार कार्ड"],
+    "apply_at": "Your local Fair Price Shop (ration dealer)",
+    "apply_at_hi": "अपनी राशन की दुकान (कोटेदार) पर",
+    "apply_url": "nfsa.gov.in"
+  },
+  {
+    "id": "pmkvy_skill",
+    "name": "Skill India / PMKVY",
+    "name_hi": "स्किल इंडिया / पीएमकेवीवाई",
+    "benefit": "Free skill training + certificate",
+    "benefit_amount": 8000,
+    "description": "Free short-term skill training with certification and placement support for youth.",
+    "description_hi": "युवाओं के लिए मुफ़्त कौशल प्रशिक्षण, प्रमाण पत्र और नौकरी में मदद।",
+    "eligibility": {
+      "occupation": ["unemployed", "other", "daily wage worker"],
+      "min_age": 15,
+      "max_age": 45,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Bank account passbook", "Education certificate (if any)"],
+    "documents_hi": ["आधार कार्ड", "बैंक पासबुक", "शिक्षा प्रमाण पत्र (यदि हो)"],
+    "apply_at": "Nearest PMKVY / Skill India training centre",
+    "apply_at_hi": "नज़दीकी पीएमकेवीवाई / स्किल इंडिया केंद्र",
+    "apply_url": "pmkvyofficial.org"
+  },
+  {
+    "id": "pmgkra",
+    "name": "PM Garib Kalyan Rozgar Abhiyaan",
+    "name_hi": "पीएम गरीब कल्याण रोज़गार अभियान",
+    "benefit": "Guaranteed local employment + wages",
+    "benefit_amount": 12000,
+    "description": "Public works employment scheme providing wage work to returning migrant and rural workers.",
+    "description_hi": "लौटे प्रवासी और ग्रामीण मज़दूरों को गाँव में ही मज़दूरी का काम।",
+    "eligibility": {
+      "occupation": ["daily wage worker", "unemployed", "farmer", "other"],
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Job card / Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "जॉब कार्ड / बैंक पासबुक"],
+    "apply_at": "Gram Panchayat or Block Development Office",
+    "apply_at_hi": "ग्राम पंचायत या ब्लॉक विकास कार्यालय",
+    "apply_url": "rural.nic.in"
+  },
+  {
+    "id": "mgnregs",
+    "name": "MGNREGS (Job Card)",
+    "name_hi": "मनरेगा (जॉब कार्ड)",
+    "benefit": "100 days guaranteed wage work/year",
+    "benefit_amount": 22000,
+    "description": "Legal guarantee of 100 days of paid unskilled work per year to every rural household.",
+    "description_hi": "हर ग्रामीण परिवार को साल में 100 दिन की मज़दूरी की कानूनी गारंटी।",
+    "eligibility": {
+      "occupation": ["daily wage worker", "unemployed", "farmer", "other"],
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Passport-size photo", "Address proof"],
+    "documents_hi": ["आधार कार्ड", "पासपोर्ट साइज़ फोटो", "पता प्रमाण"],
+    "apply_at": "Gram Panchayat office",
+    "apply_at_hi": "ग्राम पंचायत कार्यालय",
+    "apply_url": "nrega.nic.in"
+  },
+  {
+    "id": "bbbp",
+    "name": "Beti Bachao Beti Padhao",
+    "name_hi": "बेटी बचाओ बेटी पढ़ाओ",
+    "benefit": "Education support + awareness for girls",
+    "benefit_amount": 0,
+    "description": "Scheme to promote education, safety and welfare of the girl child.",
+    "description_hi": "बेटियों की शिक्षा, सुरक्षा और कल्याण को बढ़ावा देने की योजना।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": null,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Girl child's birth certificate", "Parent's Aadhaar/ID", "Bank account passbook"],
+    "documents_hi": ["बेटी का जन्म प्रमाण पत्र", "माता-पिता का आधार/आईडी", "बैंक पासबुक"],
+    "apply_at": "Anganwadi Centre or District Women & Child Development Office",
+    "apply_at_hi": "आंगनवाड़ी केंद्र या जिला महिला एवं बाल विकास कार्यालय",
+    "apply_url": "wcd.nic.in"
+  },
+  {
+    "id": "pm_kaushal",
+    "name": "PM Kaushal Vikas Yojana (RPL)",
+    "name_hi": "पीएम कौशल विकास योजना",
+    "benefit": "Free certification of existing skills",
+    "benefit_amount": 8000,
+    "description": "Recognition of Prior Learning — free certification and upskilling for already-skilled workers.",
+    "description_hi": "पहले से हुनरमंद मज़दूरों के कौशल को मुफ़्त मान्यता और प्रमाण पत्र।",
+    "eligibility": {
+      "occupation": ["daily wage worker", "small business", "unemployed", "other"],
+      "min_age": 18,
+      "max_age": 59,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Bank account passbook"],
+    "documents_hi": ["आधार कार्ड", "बैंक पासबुक"],
+    "apply_at": "Nearest Skill India training centre",
+    "apply_at_hi": "नज़दीकी स्किल इंडिया केंद्र",
+    "apply_url": "pmkvyofficial.org"
+  },
+  {
+    "id": "apy",
+    "name": "Atal Pension Yojana",
+    "name_hi": "अटल पेंशन योजना",
+    "benefit": "₹1,000–₹5,000/month pension after 60",
+    "benefit_amount": 12000,
+    "description": "Guaranteed pension of ₹1,000 to ₹5,000 per month after age 60 based on contributions.",
+    "description_hi": "योगदान के अनुसार 60 साल बाद ₹1,000 से ₹5,000 महीना तय पेंशन।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": 40,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Savings bank / Jan Dhan account", "Mobile number"],
+    "documents_hi": ["आधार कार्ड", "बचत / जन धन बैंक खाता", "मोबाइल नंबर"],
+    "apply_at": "Your bank branch or post office",
+    "apply_at_hi": "अपनी बैंक शाखा या डाकघर में",
+    "apply_url": "npscra.nsdl.co.in"
+  },
+  {
+    "id": "pmjjby",
+    "name": "PM Jeevan Jyoti Bima Yojana",
+    "name_hi": "पीएम जीवन ज्योति बीमा योजना",
+    "benefit": "₹2,00,000 life cover for ₹436/year",
+    "benefit_amount": 200000,
+    "description": "Life insurance cover of ₹2 lakh for just ₹436 per year for account holders aged 18–50.",
+    "description_hi": "सिर्फ़ ₹436 सालाना में ₹2 लाख का जीवन बीमा (18–50 साल वालों के लिए)।",
+    "eligibility": {
+      "occupation": "all",
+      "min_age": 18,
+      "max_age": 50,
+      "states": "all",
+      "requires_ration_card": false
+    },
+    "documents": ["Aadhaar card", "Savings bank account", "Mobile number", "Nominee details"],
+    "documents_hi": ["आधार कार्ड", "बचत बैंक खाता", "मोबाइल नंबर", "नॉमिनी की जानकारी"],
+    "apply_at": "Your bank branch (auto-debit consent)",
+    "apply_at_hi": "अपनी बैंक शाखा में (ऑटो-डेबिट सहमति के साथ)",
+    "apply_url": "jansuraksha.gov.in"
+  }
+]
