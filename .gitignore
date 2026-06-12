@@ -4,3 +4,7 @@ node_modules/
 *.log
 npm-debug.log*
 .DS_Store
+
+# Generated at runtime
+public/audio/*.mp3
+followups.json

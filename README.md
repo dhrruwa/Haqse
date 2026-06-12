@@ -1,196 +1,161 @@
-# 🪪 Haq Se — WhatsApp Welfare Scheme Bot
+# 🪪 Haq Se — Voice + Text WhatsApp Welfare Bot
 
-**Haq Se** ("By Right") is a WhatsApp bot that helps Indian citizens discover
-the government welfare schemes (sarkari yojanas) they qualify for — in **Hindi
-or English** — by answering just **5 simple questions**.
+**Haq Se** ("By Right") helps Indian citizens discover government welfare
+schemes they qualify for — over WhatsApp, by **voice or text**, in **7 languages**
+(Hindi, English, Tamil, Telugu, Malayalam, Kannada, Bengali).
 
-It runs on Node.js + Express, uses the **Twilio WhatsApp Sandbox**, and matches
-answers against a curated database of **20 real central-government schemes**.
-
----
-
-## ✨ Features
-
-- 🌐 **Bilingual** — fully conversational Hindi + English
-- 💬 **5-question flow** — state, age, occupation, family size, ration card
-- 🎯 **Eligibility matcher** — filters 20 schemes by every answer
-- 💰 **Benefit totals** — shows total estimated annual benefit in ₹
-- 📋 **On-demand details** — reply with a number for documents + where to apply
-- 🎤 **Graceful fallbacks** — handles voice notes & invalid input
-- 🔄 **Restart anytime** — type `restart`
-- ❤️ **Zero database** — schemes live in a single `schemes.json`
+- 🎙️ **Voice mode** — speak your answers; bot replies with voice notes
+  (OpenAI Whisper for speech-to-text, OpenAI TTS for replies).
+- 💬 **Text mode** — pick a language and type.
+- 🤖 **Natural language** — say *"I'm a farmer from Bihar, 45, 6 in family, have a ration card"*
+  and GPT-4o-mini fills in all 5 answers at once.
+- 🎯 Matches against **20 real central schemes**, shows total ₹ benefit.
+- 📋 Deep-dive + document checklist per scheme.
+- 🔔 **14-day follow-up**: *"Did you apply? YES / NO / NEED HELP"* → CSC locator.
 
 ---
 
-## 🗂️ Project Structure
+## 👀 How to See It Running
 
-```
-haqse/
-├── server.js          # Express server + Twilio webhook handler
-├── bot.js             # Conversation state machine
-├── matcher.js         # Eligibility matching logic
-├── schemes.json       # 20 schemes with eligibility rules
-├── translations.js    # Hindi + English strings
-├── .env.example       # Copy to .env and fill credentials
-├── render.yaml        # One-click Render deploy
-├── railway.json       # Railway deploy config
-└── package.json
-```
-
----
-
-## 🚀 Quick Start (Local)
-
-### 1. Install
+### Option A — Quick local test (NO API keys, NO WhatsApp)
+The bot **degrades gracefully**: with no `OPENAI_API_KEY` it runs in text mode
+and voice/NLP simply turn off. You can drive the whole conversation from your
+terminal:
 
 ```bash
 cd haqse
 npm install
+npm start          # in one terminal
 ```
 
-### 2. Configure
+In another terminal, simulate WhatsApp messages by POSTing like Twilio does:
 
 ```bash
-cp .env.example .env
-# then edit .env with your Twilio credentials
+# Welcome + mode prompt
+curl -s -X POST http://localhost:3000/webhook \
+  --data-urlencode 'From=whatsapp:+910000000000' --data-urlencode 'Body=hi'
+
+# Pick text mode (2), then English (2), then answer the 5 questions...
+curl -s -X POST http://localhost:3000/webhook \
+  --data-urlencode 'From=whatsapp:+910000000000' --data-urlencode 'Body=2'
 ```
 
-### 3. Run
-
-```bash
-npm start
-# 🚀 Haq Se bot listening on port 3000
-```
-
-Check health:
+Each call returns TwiML XML — the `<Message>` text is what WhatsApp would show.
+Keep the same `From=` to stay in one session. Health check:
 
 ```bash
 curl http://localhost:3000/health
-# {"status":"ok","service":"haqse",...}
+# {"status":"ok","service":"haqse","voice":false,...}
 ```
+
+> 💡 There's also a scripted end-to-end demo: `node demo.js` plays a full
+> text-mode conversation in your terminal.
+
+### Option B — Real WhatsApp (voice + text)
+Follow the **Twilio Sandbox** + **ngrok** steps below. This is the full
+experience: send a voice note and get a spoken reply back.
 
 ---
 
-## 📱 Twilio WhatsApp Sandbox Setup
+## 🔧 Setup for Real WhatsApp
 
-You need a (free) Twilio account: <https://www.twilio.com/try-twilio>
-
-### Step 1 — Get your credentials
-1. Go to the [Twilio Console](https://console.twilio.com).
-2. Copy your **Account SID** and **Auth Token**.
-3. Paste them into `.env` as `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN`.
-
-### Step 2 — Activate the WhatsApp Sandbox
-1. In the Console, go to **Messaging → Try it out → Send a WhatsApp message**.
-2. You'll see a sandbox number (usually **+1 415 523 8886**) and a **join code**
-   like `join <two-words>`.
-3. From your phone's WhatsApp, send that `join <two-words>` message to the
-   sandbox number. You're now connected.
-
-### Step 3 — Expose your local server (for testing)
-Twilio needs a public URL to reach your webhook. Use [ngrok](https://ngrok.com):
-
+### 1. Install & configure
 ```bash
-ngrok http 3000
+cd haqse
+npm install
+cp .env.example .env     # then edit .env
 ```
 
-Copy the `https://....ngrok-free.app` URL it gives you.
+Fill in `.env`:
+| Var | Where to get it |
+|-----|-----------------|
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` | [Twilio Console](https://console.twilio.com) |
+| `TWILIO_WHATSAPP_FROM` | Sandbox number, e.g. `whatsapp:+14155238886` |
+| `OPENAI_API_KEY` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) — enables voice & NLP |
+| `BASE_URL` | Your public URL (ngrok / Render / Railway), **no trailing slash** |
 
-### Step 4 — Point the webhook at your server
-1. Back in **Messaging → Try it out → WhatsApp Sandbox Settings**.
-2. In **"When a message comes in"**, paste:
-   ```
-   https://YOUR-NGROK-URL.ngrok-free.app/webhook
-   ```
-   Method: **POST**.
-3. Click **Save**.
+### 2. Start the server + a public tunnel
+```bash
+npm start                # terminal 1
+ngrok http 3000          # terminal 2  -> copy the https URL
+```
+Put the ngrok https URL into `.env` as `BASE_URL` and restart `npm start`
+(voice notes need a public URL to host the audio files).
 
-### Step 5 — Chat! 🎉
-Send any message (e.g. "hi") to the sandbox number on WhatsApp.
-The bot replies asking you to choose a language, then walks you through the
-5 questions and shows your matching schemes.
+### 3. Connect the Twilio WhatsApp Sandbox
+1. Twilio Console → **Messaging → Try it out → Send a WhatsApp message**.
+2. From your phone, send the `join <two-words>` code to the sandbox number.
+3. In **Sandbox Settings → "When a message comes in"**, paste:
+   `https://YOUR-NGROK-URL.ngrok-free.app/webhook` (POST). Save.
 
-> 💡 Once your deployment URL is stable, set `VALIDATE_TWILIO_SIGNATURE=true`
-> in your env to reject any request not genuinely from Twilio.
+### 4. Chat 🎉
+Message the sandbox number on WhatsApp. Try a **voice note** — the bot detects
+your language and replies with a voice note in the same language.
+
+> Once your URL is stable, set `VALIDATE_TWILIO_SIGNATURE=true` to reject any
+> request not genuinely from Twilio.
 
 ---
 
-## ☁️ One-Click Deploy (Free Tier)
+## 🗂️ Project Files
 
-### Deploy to Render
+```
+haqse/
+├── server.js        Express + Twilio webhook + STT/TTS wiring + jobs
+├── bot.js           Async state machine (WELCOME→MODE→LANG→Q1-5→RESULTS→DETAIL→CHECKLIST)
+├── matcher.js       Eligibility engine
+├── schemes.json     20 government schemes + eligibility rules
+├── translations.js  All messages in 7 languages
+├── tts.js           OpenAI TTS  (text → mp3 → public URL)
+├── stt.js           OpenAI Whisper (audio URL → text + detected language)
+├── nlp.js           GPT-4o-mini free-form answer extraction
+├── followup.js      14-day follow-up queue (followups.json)
+├── demo.js          Terminal demo of a full conversation (no keys needed)
+├── public/audio/    Generated voice notes (auto-cleaned hourly)
+├── render.yaml      One-click Render deploy
+└── railway.json     Railway deploy config
+```
 
+---
+
+## 🔄 Conversation Flow
+
+1. **Welcome** → ask **Voice 🎙️ or Text 💬**
+2. **Language** — 7-option menu (text mode) / auto-detected by Whisper (voice mode)
+3. **5 questions** — state, age, occupation, family size, ration card
+   (or answer them all in one free-form sentence — GPT parses it)
+4. **Results** — matched schemes + benefits + total ₹/year
+5. **Deep dive** — reply a number / speak a scheme name → full details
+6. **Checklist** — say *"checklist"* → clean document list
+7. **Follow-up** — after 14 days: *"Did you apply? YES / NO / NEED HELP"*
+
+Type/say **restart**, **reset**, or **shuru karo** anytime to start over.
+
+---
+
+## ☁️ Deploy (Free Tier)
+
+### Render
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+Push to GitHub → New → Blueprint (auto-reads `render.yaml`) → add `TWILIO_*`,
+`OPENAI_API_KEY`, and `BASE_URL` (your `https://APP.onrender.com`). Webhook =
+`https://APP.onrender.com/webhook`.
 
-1. Push this repo to GitHub.
-2. Click the button (or **New → Blueprint** in Render) and select your repo —
-   `render.yaml` is auto-detected.
-3. Add your `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as environment
-   variables when prompted.
-4. After deploy, your webhook URL is:
-   `https://YOUR-APP.onrender.com/webhook` — paste it into the Twilio Sandbox
-   settings (Step 4 above).
-
-### Deploy to Railway
-
+### Railway
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new)
-
-1. Push this repo to GitHub.
-2. In Railway: **New Project → Deploy from GitHub repo** and pick this repo.
-3. Add the three Twilio env vars under **Variables**.
-4. Railway gives you a public domain — your webhook is
-   `https://YOUR-APP.up.railway.app/webhook`. Paste it into Twilio.
-
-> Both free tiers may sleep when idle; the first message after a nap can take a
-> few seconds to wake the server.
+New Project → Deploy from GitHub → add the env vars → set `BASE_URL` to your
+Railway domain. Webhook = `https://APP.up.railway.app/webhook`.
 
 ---
 
-## 🧩 How Matching Works
-
-Each scheme in `schemes.json` carries an `eligibility` block:
-
-```json
-"eligibility": {
-  "occupation": ["farmer"],      // array of allowed occupations, or "all"
-  "min_age": 18,                  // inclusive, or null
-  "max_age": null,                // inclusive, or null
-  "states": "all",                // array of state names, or "all"
-  "requires_ration_card": false   // true = user MUST have a ration card
-}
-```
-
-`matcher.js` keeps a scheme only if **all** criteria pass, sorts results by
-benefit amount (highest first), and sums `benefit_amount` for the total.
-
-The 5 occupation options map to canonical keys:
-`farmer`, `daily wage worker`, `small business`, `unemployed`, `other`.
-
----
-
-## 📚 Schemes Included (20)
-
-PM-KISAN · PM Ujjwala Yojana · PM Awas Yojana (Gramin) · PM Matru Vandana
-Yojana · Ayushman Bharat (PM-JAY) · PM Shram Yogi Maandhan · PM Jan Dhan
-Yojana · Old Age Pension (NSAP) · Widow Pension · PM SVANidhi · MUDRA Loan ·
-Sukanya Samriddhi Yojana · Free Ration (PMGKAY) · Skill India / PMKVY · PM
-Garib Kalyan Rozgar Abhiyaan · MGNREGS · Beti Bachao Beti Padhao · PM Kaushal
-Vikas Yojana · Atal Pension Yojana · PM Jeevan Jyoti Bima Yojana
-
-> ⚠️ Benefit amounts and eligibility are simplified for MVP guidance only.
-> Many schemes also depend on income/BPL status — always confirm at an official
-> CSC or the scheme's portal.
-
----
-
-## 🛠️ Endpoints
-
-| Method | Path       | Purpose                          |
-|--------|------------|----------------------------------|
-| GET    | `/health`  | Health check (returns JSON)      |
-| POST   | `/webhook` | Twilio WhatsApp incoming message |
-
----
+## ⚙️ Notes & Costs
+- **Without `OPENAI_API_KEY`**: text mode only; voice notes get a polite
+  "please type" fallback. Everything else works.
+- **With it**: Whisper (~$0.006/min), TTS (~$15/1M chars), GPT-4o-mini
+  (fractions of a cent per parse). Audio files auto-delete after 1 hour.
+- Scheme names stay as proper nouns; the 7-language support covers the bot's
+  conversational text. Benefit amounts are simplified MVP estimates — always
+  confirm at an official CSC or scheme portal.
 
 ## 📝 License
-
-MIT — built for civic good. Use it, fork it, improve it.
+MIT — built for civic good.
